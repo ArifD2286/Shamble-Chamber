@@ -15,9 +15,9 @@
 [ext_resource type="FontFile" uid="uid://b5121ty6npeys" path="res://assets/Minecraft.ttf" id="5_ryrav"]
 [ext_resource type="Resource" uid="uid://dpfx6e25ljbuk" path="res://Zombies/walker.tres" id="6_hb5m1"]
 [ext_resource type="Texture2D" uid="uid://dv25chih8nwn6" path="res://assets/pistol_texture.png" id="6_mfdv2"]
-[ext_resource type="Texture2D" uid="uid://b2jc1s24a2biu" path="res://assets/floor_tile.jpg" id="7_bnpwn"]
 [ext_resource type="AudioStream" uid="uid://bgsk15vqqywxr" path="res://assets/empty_shot_sfx.mp3" id="7_eow3j"]
 [ext_resource type="AudioStream" uid="uid://bfpjcdkxfb53j" path="res://assets/gun_reload_sfx.mp3" id="7_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://cailja5wthjvk" path="res://assets/floor_tile2.png" id="7_xfvwf"]
 [ext_resource type="PackedScene" uid="uid://cgovvkfjkhlmw" path="res://zombie.tscn" id="13_lc2xo"]
 [ext_resource type="Texture2D" uid="uid://24dho4qca1tk" path="res://assets/shotgun_texture.png" id="15_boyg6"]
 [ext_resource type="Script" uid="uid://bcm13g6ejrfbu" path="res://hotbar.gd" id="15_e36ub"]
@@ -29,6 +29,8 @@
 [ext_resource type="Texture2D" uid="uid://btxtkawl4ari3" path="res://assets/Shelf_items5.png" id="26_xa8c5"]
 [ext_resource type="Texture2D" uid="uid://cmxwqydarbold" path="res://assets/Freezer_items1.png" id="27_5b14r"]
 [ext_resource type="Texture2D" uid="uid://b404qt37dhfyv" path="res://assets/Freezer_items2.png" id="28_bnpwn"]
+[ext_resource type="Texture2D" uid="uid://dq7wadgxvg0m6" path="res://assets/Freezer_items3.png" id="30_xfvwf"]
+[ext_resource type="Texture2D" uid="uid://bg4ndmgocd3rj" path="res://assets/Freezer.png" id="31_dhpj7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e2o6t"]
 radius = 15.0
@@ -43,6 +45,16 @@ height = 256
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_xfvwf"]
+offsets = PackedFloat32Array(0.67054266, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.5647059)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lapnu"]
+gradient = SubResource("Gradient_xfvwf")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8367876, 0)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s33ni"]
 parsed_geometry_type = 1
@@ -96,6 +108,18 @@ texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7knny"]
+texture = ExtResource("30_xfvwf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_082n1"]
+texture = ExtResource("31_dhpj7")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
 [sub_resource type="TileSet" id="TileSet_n3vx6"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
@@ -107,6 +131,8 @@ sources/4 = SubResource("TileSetAtlasSource_5b14r")
 sources/5 = SubResource("TileSetAtlasSource_bnpwn")
 sources/6 = SubResource("TileSetAtlasSource_36jdj")
 sources/7 = SubResource("TileSetAtlasSource_xfvwf")
+sources/8 = SubResource("TileSetAtlasSource_7knny")
+sources/9 = SubResource("TileSetAtlasSource_082n1")
 
 [node name="Node2D" type="Node2D" unique_id=773225363]
 script = ExtResource("1_lc2xo")
@@ -116,19 +142,18 @@ zombie_types = Array[ExtResource("3_rvswv")]([ExtResource("4_boyg6"), ExtResourc
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1516551246]
 offset_left = -770.0
 offset_top = -648.0
-offset_right = 771.0
+offset_right = 770.0
 offset_bottom = 648.0
 color = Color(0.627451, 0.627451, 0.627451, 1)
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=143335336]
-self_modulate = Color(0.9372549, 0.9372549, 0.9372549, 1)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1219989401]
 texture_filter = 1
-offset_left = -1261.0
-offset_top = -869.0
-offset_right = 47726.535
-offset_bottom = 44306.28
-scale = Vector2(0.04721609, 0.04721609)
-texture = ExtResource("7_bnpwn")
+offset_left = -773.0
+offset_top = -646.0
+offset_right = 765.0
+offset_bottom = 11.5
+scale = Vector2(2, 2)
+texture = ExtResource("7_xfvwf")
 stretch_mode = 1
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=302081087]
@@ -291,6 +316,18 @@ theme_override_font_sizes/font_size = 24
 text = "GAME OVER - Press [ R ] to restart"
 script = ExtResource("17_hb5m1")
 
+[node name="ColorRect" type="TextureRect" parent="CanvasLayer" unique_id=177161114]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_lapnu")
+
 [node name="Shoot" type="AudioStreamPlayer" parent="." unique_id=93048737]
 stream = ExtResource("5_7jktm")
 volume_db = -10.0
@@ -312,7 +349,7 @@ navigation_polygon = SubResource("NavigationPolygon_s33ni")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="NavigationRegion2D" unique_id=989831220]
 texture_filter = 1
-tile_map_data = PackedByteArray("AADt//X/AwAAAAAAAGDt//b/AwAAAAAAADDt//f/AwAAAAAAADDt//j/AwAAAAAAADDt////AwAAAAAAAGDt/wAAAwAAAAAAADDt/wEAAwAAAAAAADDt/wIAAwAAAAAAADDt/wgAAwAAAAAAAGDt/wkAAwAAAAAAADDt/woAAwAAAAAAADDt/wsAAwAAAAAAADDu//X/AwAAAAAAAGDu//b/AwAAAAAAAADu//f/AwAAAAAAAADu//j/AwAAAAAAAADu////AwAAAAAAAGDu/wAAAwAAAAAAAADu/wEAAwAAAAAAAADu/wIAAwAAAAAAAADu/wgAAwAAAAAAAGDu/wkAAwAAAAAAAADu/woAAwAAAAAAAADu/wsAAwAAAAAAAADy//X/AwAAAAAAAGDy//b/AwAAAAAAADDy//f/AwAAAAAAADDy//j/AwAAAAAAADDy////AwAAAAAAAGDy/wAAAQAAAAAAADDy/wEAAwAAAAAAADDy/wIABAAAAAAAADDy/wgAAwAAAAAAAGDy/wkAAwAAAAAAADDy/woAAwAAAAAAADDy/wsAAwAAAAAAADDz//X/AwAAAAAAAGDz//b/AwAAAAAAAADz//f/AwAAAAAAAADz//j/AwAAAAAAAADz////AAAAAAAAAGDz/wAAAwAAAAAAAADz/wEAAwAAAAAAAADz/wIAAgAAAAAAAADz/wgAAwAAAAAAAGDz/wkAAwAAAAAAAADz/woAAwAAAAAAAADz/wsAAwAAAAAAAAD3//X/AwAAAAAAAGD3//b/AwAAAAAAADD3//f/AwAAAAAAADD3//j/AwAAAAAAADD3////AwAAAAAAAGD3/wAAAgAAAAAAADD3/wEAAwAAAAAAADD3/wIABAAAAAAAADD3/wgAAwAAAAAAAGD3/wkAAwAAAAAAADD3/woAAwAAAAAAADD3/wsAAwAAAAAAADD4//X/AwAAAAAAAGD4//b/AwAAAAAAAAD4//f/AwAAAAAAAAD4//j/AwAAAAAAAAD4////AwAAAAAAAGD4/wAAAAAAAAAAAAD4/wEAAwAAAAAAAAD4/wIABQAAAAAAAAD4/wgAAwAAAAAAAGD4/wkAAwAAAAAAAAD4/woAAwAAAAAAAAD4/wsAAwAAAAAAAAD8//X/AwAAAAAAAGD8//b/AwAAAAAAADD8//f/AwAAAAAAADD8//j/AwAAAAAAADD8////AwAAAAAAAGD8/wAAAQAAAAAAADD8/wEABQAAAAAAADD8/wIABAAAAAAAADD8/wgAAwAAAAAAAGD8/wkAAwAAAAAAADD8/woAAwAAAAAAADD8/wsAAwAAAAAAADD9//X/AwAAAAAAAGD9//b/AwAAAAAAAAD9//f/AwAAAAAAAAD9//j/AwAAAAAAAAD9////AwAAAAAAAGD9/wAAAwAAAAAAAAD9/wEAAQAAAAAAACD9/wIAAAAAAAAAACD9/wgAAwAAAAAAAGD9/wkAAwAAAAAAAAD9/woAAwAAAAAAAAD9/wsAAwAAAAAAAADt//n/AwAAAAAAADDt//r/AwAAAAAAAFDt/wMAAwAAAAAAADDt/wQAAwAAAAAAAFDt/wwAAwAAAAAAADDt/w0AAwAAAAAAAFDu//n/AwAAAAAAAADu//r/AQAAAAAAAFDu/wMAAwAAAAAAAADu/wQAAQAAAAAAAFDu/wwAAwAAAAAAAADu/w0AAQAAAAAAAFDy//n/AwAAAAAAADDy//r/AwAAAAAAAFDy/wMABQAAAAAAADDy/wQAAwAAAAAAAFDy/wwAAwAAAAAAADDy/w0AAwAAAAAAAFDz//n/AwAAAAAAAADz//r/AwAAAAAAAFDz/wMAAAAAAAAAAADz/wQAAQAAAAAAAFDz/wwAAwAAAAAAAADz/w0AAQAAAAAAAFD3//n/AwAAAAAAADD3//r/AwAAAAAAAFD3/wMAAQAAAAAAADD3/wQAAwAAAAAAAFD3/wwAAwAAAAAAADD3/w0AAwAAAAAAAFD4//n/AwAAAAAAAAD4//r/AQAAAAAAAFD4/wMAAwAAAAAAAAD4/wQAAAAAAAAAAFD4/wwAAwAAAAAAAAD4/w0AAQAAAAAAAFD8//n/AwAAAAAAADD8//r/AwAAAAAAAFD8/wMAAgAAAAAAADD8/wQAAwAAAAAAAFD8/wwAAwAAAAAAADD8/w0AAwAAAAAAAFD9//n/AwAAAAAAAAD9//r/AQAAAAAAAFD9/wMAAAAAAAAAAAD9/wQAAwAAAAAAAFD9/wwAAwAAAAAAAAD9/w0AAQAAAAAAAFDo/wsABgAAAAAAAADo/wwABwAAAAAAACDo/woABgAAAAAAADDo/wkABgAAAAAAABDo/w0ABwAAAAAAABDo/w4ABwAAAAAAADDo/wgABwAAAAAAADDo/wcABwAAAAAAABDo/wYABwAAAAAAADDo/wQABwAAAAAAADDo/wIABwAAAAAAADDo/wAABwAAAAAAADDo/wEABwAAAAAAABDo////BwAAAAAAABDo/wMABwAAAAAAABDo/wUABwAAAAAAABA=")
+tile_map_data = PackedByteArray("AADt//X/AwAAAAAAAGDt//b/AwAAAAAAADDt//f/AwAAAAAAADDt//j/AwAAAAAAADDt////AwAAAAAAAGDt/wAAAwAAAAAAADDt/wEAAwAAAAAAADDt/wIAAwAAAAAAADDt/wgAAwAAAAAAAGDt/wkAAwAAAAAAADDt/woAAwAAAAAAADDt/wsAAwAAAAAAADDu//X/AwAAAAAAAGDu//b/AwAAAAAAAADu//f/AwAAAAAAAADu//j/AwAAAAAAAADu////AwAAAAAAAGDu/wAAAwAAAAAAAADu/wEAAwAAAAAAAADu/wIAAwAAAAAAAADu/wgAAwAAAAAAAGDu/wkAAwAAAAAAAADu/woAAwAAAAAAAADu/wsAAwAAAAAAAADy//X/AwAAAAAAAGDy//b/AwAAAAAAADDy//f/AwAAAAAAADDy//j/AwAAAAAAADDy////AwAAAAAAAGDy/wAAAQAAAAAAADDy/wEAAwAAAAAAADDy/wIABAAAAAAAADDy/wgAAwAAAAAAAGDy/wkAAwAAAAAAADDy/woAAwAAAAAAADDy/wsAAwAAAAAAADDz//X/AwAAAAAAAGDz//b/AwAAAAAAAADz//f/AwAAAAAAAADz//j/AwAAAAAAAADz////AAAAAAAAAGDz/wAAAwAAAAAAAADz/wEAAwAAAAAAAADz/wIAAgAAAAAAAADz/wgAAwAAAAAAAGDz/wkAAwAAAAAAAADz/woAAwAAAAAAAADz/wsAAwAAAAAAAAD3//X/AwAAAAAAAGD3//b/AwAAAAAAADD3//f/AwAAAAAAADD3//j/AwAAAAAAADD3////AwAAAAAAAGD3/wAAAgAAAAAAADD3/wEAAwAAAAAAADD3/wIABAAAAAAAADD3/wgAAwAAAAAAAGD3/wkAAwAAAAAAADD3/woAAwAAAAAAADD3/wsAAwAAAAAAADD4//X/AwAAAAAAAGD4//b/AwAAAAAAAAD4//f/AwAAAAAAAAD4//j/AwAAAAAAAAD4////AwAAAAAAAGD4/wAAAAAAAAAAAAD4/wEAAwAAAAAAAAD4/wIABQAAAAAAAAD4/wgAAwAAAAAAAGD4/wkAAwAAAAAAAAD4/woAAwAAAAAAAAD4/wsAAwAAAAAAAAD8//X/AwAAAAAAAGD8//b/AwAAAAAAADD8//f/AwAAAAAAADD8//j/AwAAAAAAADD8////AwAAAAAAAGD8/wAAAQAAAAAAADD8/wEABQAAAAAAADD8/wIABAAAAAAAADD8/wgAAwAAAAAAAGD8/wkAAwAAAAAAADD8/woAAwAAAAAAADD8/wsAAwAAAAAAADD9//X/AwAAAAAAAGD9//b/AwAAAAAAAAD9//f/AwAAAAAAAAD9//j/AwAAAAAAAAD9////AwAAAAAAAGD9/wAAAwAAAAAAAAD9/wEAAQAAAAAAACD9/wIAAAAAAAAAACD9/wgAAwAAAAAAAGD9/wkAAwAAAAAAAAD9/woAAwAAAAAAAAD9/wsAAwAAAAAAAADt//n/AwAAAAAAADDt//r/AwAAAAAAAFDt/wMAAwAAAAAAADDt/wQAAwAAAAAAAFDt/wwAAwAAAAAAADDt/w0AAwAAAAAAAFDu//n/AwAAAAAAAADu//r/AQAAAAAAAFDu/wMAAwAAAAAAAADu/wQAAQAAAAAAAFDu/wwAAwAAAAAAAADu/w0AAQAAAAAAAFDy//n/AwAAAAAAADDy//r/AwAAAAAAAFDy/wMABQAAAAAAADDy/wQAAwAAAAAAAFDy/wwAAwAAAAAAADDy/w0AAwAAAAAAAFDz//n/AwAAAAAAAADz//r/AwAAAAAAAFDz/wMAAAAAAAAAAADz/wQAAQAAAAAAAFDz/wwAAwAAAAAAAADz/w0AAQAAAAAAAFD3//n/AwAAAAAAADD3//r/AwAAAAAAAFD3/wMAAQAAAAAAADD3/wQAAwAAAAAAAFD3/wwAAwAAAAAAADD3/w0AAwAAAAAAAFD4//n/AwAAAAAAAAD4//r/AQAAAAAAAFD4/wMAAwAAAAAAAAD4/wQAAAAAAAAAAFD4/wwAAwAAAAAAAAD4/w0AAQAAAAAAAFD8//n/AwAAAAAAADD8//r/AwAAAAAAAFD8/wMAAgAAAAAAADD8/wQAAwAAAAAAAFD8/wwAAwAAAAAAADD8/w0AAwAAAAAAAFD9//n/AwAAAAAAAAD9//r/AQAAAAAAAFD9/wMAAAAAAAAAAAD9/wQAAwAAAAAAAFD9/wwAAwAAAAAAAAD9/w0AAQAAAAAAAFABAAgAAwAAAAAAAGABAAkAAwAAAAAAADABAAoAAwAAAAAAADABAAsAAwAAAAAAADABAAwAAwAAAAAAADABAA0AAwAAAAAAAFACAAgAAwAAAAAAAGACAAkAAwAAAAAAAAACAAoAAwAAAAAAAAACAAsAAwAAAAAAAAACAAwAAwAAAAAAAAACAA0AAQAAAAAAAFABAP//AwAAAAAAAGABAAAAAwAAAAAAADABAAEAAwAAAAAAADABAAIAAwAAAAAAADABAAMAAwAAAAAAADABAAQAAwAAAAAAAFACAP//AwAAAAAAAGACAAAAAwAAAAAAAAACAAEAAwAAAAAAAAACAAIAAwAAAAAAAAACAAMAAwAAAAAAAAACAAQAAQAAAAAAAFABAPX/AwAAAAAAAGABAPb/AwAAAAAAADABAPf/AwAAAAAAADABAPj/AwAAAAAAADABAPn/AwAAAAAAADABAPr/AwAAAAAAAFACAPX/AwAAAAAAAGACAPb/AwAAAAAAAAACAPf/AwAAAAAAAAACAPj/AwAAAAAAAAACAPn/AwAAAAAAAAACAPr/AQAAAAAAAFDo//X/CAAAAAAAABDo//b/CQAAAAAAACDo//f/BwAAAAAAABDo//j/BwAAAAAAADDo//n/CQAAAAAAAADo//r/BwAAAAAAADDo//v/CAAAAAAAAADo//z/CQAAAAAAACDo//3/BwAAAAAAABDo//7/BgAAAAAAABDo////BwAAAAAAABDo/wAACQAAAAAAACDo/wEABwAAAAAAAADo/wIACAAAAAAAACDo/wMABgAAAAAAAADo/wQACQAAAAAAACDo/wUABwAAAAAAABDo/wYACQAAAAAAACA=")
 tile_set = SubResource("TileSet_n3vx6")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1220944736]
