@@ -123,5 +123,8 @@ func take_damage(amount: int) -> void:
 
 
 func die() -> void:
+	var time_text: String = get_tree().current_scene.timer_label.text
+	# [\n] means start new line
+	game_over.text = "GAME OVER\nYou survived %s\nPress [R] to restart" % time_text
 	game_over.visible = true
 	get_tree().paused = true

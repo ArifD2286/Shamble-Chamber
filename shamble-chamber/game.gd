@@ -8,6 +8,8 @@ extends Node2D
 @export var max_zombies: int = 24
 @export var zombie_types: Array[ZombieData]
 @onready var spawn_points: Array[Node] = $SpawnPoints.get_children()
+@onready var timer_label: Label = $CanvasLayer/Timer
+var survived := 0.0
 
 func _on_timer_timeout() -> void:
 	for i in amt_per_rounds:
@@ -20,3 +22,13 @@ func _on_timer_timeout() -> void:
 		# the line below makes a cooldown between each zombie so that they don't 
 		# stack and get stuck in each other
 		await get_tree().create_timer(0.5).timeout
+
+func _process(delta: float) -> void:
+	survived += delta
+	# [%02d] is a placeholder to display numbers as 2 digits, for example 2 becomes 02.
+	# [floori()] rounds the decimal number down to the nearest whole number, so even if the value
+	# is 4.9, it would round to 4.0.
+	# We do this because if we do [survived / 60.0] it would return a number as minutes with decimal
+	# so we just round it down.
+	# For round up it would be [ceili()]
+	timer_label.text = "%02d:%02d" % [floori(survived / 60.0), int(survived) % 60]
