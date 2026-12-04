@@ -23,6 +23,7 @@ func _on_timer_timeout() -> void:
 		# stack and get stuck in each other
 		await get_tree().create_timer(0.5).timeout
 
+
 func _process(delta: float) -> void:
 	survived += delta
 	# [%02d] is a placeholder to display numbers as 2 digits, for example 2 becomes 02.

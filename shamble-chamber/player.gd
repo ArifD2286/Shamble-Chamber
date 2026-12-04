@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var hotbar = $"../CanvasLayer/HBoxContainer"
 @onready var health_bar: ProgressBar = $"../CanvasLayer/ProgressBar"
 @onready var game_over = $"../CanvasLayer/GameOver"
+@onready var text_background = $"../CanvasLayer/ColorRect2"
 @export var bullet_scene: PackedScene
 @export var speed: float = 275.0
 @export var slot_guns: Array[GunData] = [null, null, null]
@@ -26,6 +27,7 @@ var gun: GunData
 var health: int
 
 func _ready() -> void:
+	text_background.visible = false
 	for i in slot_guns.size():
 		if slot_guns[i] != null:
 			slot_ammo[i] = slot_guns[i].mag_size
@@ -127,4 +129,5 @@ func die() -> void:
 	# [\n] means start new line
 	game_over.text = "GAME OVER\nYou survived %s\nPress [R] to restart" % time_text
 	game_over.visible = true
+	text_background.visible = true
 	get_tree().paused = true

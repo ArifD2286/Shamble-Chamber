@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://24dho4qca1tk" path="res://assets/shotgun_texture.png" id="15_boyg6"]
 [ext_resource type="Script" uid="uid://bcm13g6ejrfbu" path="res://hotbar.gd" id="15_e36ub"]
 [ext_resource type="Script" uid="uid://bqqxq0ti8g1g7" path="res://game_over.gd" id="17_hb5m1"]
+[ext_resource type="Script" uid="uid://wu7ff4osg2yn" path="res://tutorial.gd" id="19_7knny"]
+[ext_resource type="Script" uid="uid://2w7mbexl3fe2" path="res://back.gd" id="19_dhpj7"]
+[ext_resource type="Script" uid="uid://cqw31f47q2eni" path="res://next.gd" id="21_082n1"]
 [ext_resource type="Texture2D" uid="uid://bphjepnjadn0m" path="res://assets/Shelf_items2.png" id="21_qhcbd"]
 [ext_resource type="Texture2D" uid="uid://bl8svpl4v88kw" path="res://assets/Shelf_items.png" id="22_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://cm2r70vfmoaay" path="res://assets/Shelf_items3.png" id="23_f1jbl"]
@@ -314,10 +317,11 @@ offset_bottom = 47.0
 show_percentage = false
 
 [node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=1902826357]
-offset_left = 369.0
-offset_top = 312.0
-offset_right = 782.0
-offset_bottom = 352.0
+visible = false
+offset_left = 349.0
+offset_top = 292.0
+offset_right = 802.0
+offset_bottom = 355.0
 color = Color(0.14509805, 0.14509805, 0.14509805, 1)
 
 [node name="GameOver" type="Label" parent="CanvasLayer" unique_id=693690331]
@@ -342,6 +346,35 @@ offset_bottom = 72.0
 theme_override_fonts/font = ExtResource("5_ryrav")
 theme_override_font_sizes/font_size = 24
 text = "00:00"
+
+[node name="Tutorial" type="Control" parent="CanvasLayer" unique_id=1314375046]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("19_7knny")
+
+[node name="Back" type="Button" parent="CanvasLayer/Tutorial" unique_id=212021555]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("19_dhpj7")
+
+[node name="Next" type="Button" parent="CanvasLayer/Tutorial" unique_id=1397022706]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("21_082n1")
+
+[node name="Text" type="Label" parent="CanvasLayer/Tutorial" unique_id=1837067719]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Textbox" type="TextureRect" parent="CanvasLayer/Tutorial" unique_id=1172464456]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Shoot" type="AudioStreamPlayer" parent="." unique_id=93048737]
 stream = ExtResource("5_7jktm")
