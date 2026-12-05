@@ -9,9 +9,12 @@ extends Node2D
 @export var zombie_types: Array[ZombieData]
 @onready var spawn_points: Array[Node] = $SpawnPoints.get_children()
 @onready var timer_label: Label = $CanvasLayer/Timer
+@onready var game_over: Label = $CanvasLayer/GameOver
 var survived := 0.0
+var spawn_id := 0
 
 func _on_timer_timeout() -> void:
+	var my_id := spawn_id
 	for i in amt_per_rounds:
 		if get_tree().get_nodes_in_group("zombie").size() >= max_zombies:
 			return
@@ -22,6 +25,8 @@ func _on_timer_timeout() -> void:
 		# the line below makes a cooldown between each zombie so that they don't 
 		# stack and get stuck in each other
 		await get_tree().create_timer(0.5).timeout
+		if my_id != spawn_id:
+			return
 
 
 func _process(delta: float) -> void:
@@ -33,3 +38,16 @@ func _process(delta: float) -> void:
 	# so we just round it down.
 	# For round up it would be [ceili()]
 	timer_label.text = "%02d:%02d" % [floori(survived / 60.0), int(survived) % 60]
+
+
+func restart_game() -> void:
+	spawn_id += 1
+	for zombie in get_tree().get_nodes_in_group("zombie"):
+		zombie.queue_free()
+	for bullet in get_tree().get_nodes_in_group("bullet"):
+		bullet.queue_free()
+	survived = 0.0
+	game_over.visible = false
+	$Player.reset()
+	$Timer.start()
+	get_tree().paused = false

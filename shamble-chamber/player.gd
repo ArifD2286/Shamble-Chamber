@@ -25,6 +25,7 @@ var current_slot := 0
 var reload_id := 0
 var gun: GunData
 var health: int
+var start_pos: Vector2
 
 func _ready() -> void:
 	text_background.visible = false
@@ -131,3 +132,17 @@ func die() -> void:
 	game_over.visible = true
 	text_background.visible = true
 	get_tree().paused = true
+
+
+func reset() -> void:
+	health = max_health
+	health_bar.value = health
+	global_position = start_pos
+	velocity = Vector2.ZERO
+	for i in slot_guns.size():
+		if slot_guns[i] != null:
+			slot_ammo[i] = slot_guns[i].mag_size
+	shoot_perm = true
+	gun = null
+	equip(0)
+	
