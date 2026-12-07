@@ -157,18 +157,18 @@ scale = Vector2(2, 2)
 texture = ExtResource("7_xfvwf")
 stretch_mode = 1
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=302081087]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=302081087]
 script = ExtResource("1_80nbo")
 bullet_scene = ExtResource("2_fc0e3")
 slot_guns = Array[ExtResource("4_hve3p")]([ExtResource("3_7jktm"), ExtResource("5_mfdv2"), null])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1227400967]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1227400967]
 shape = SubResource("CircleShape2D_e2o6t")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1360198840]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1360198840]
 zoom = Vector2(1.25, 1.25)
 
-[node name="Arm" type="Line2D" parent="CharacterBody2D" unique_id=1161595177]
+[node name="Arm" type="Line2D" parent="Player" unique_id=1161595177]
 texture_filter = 1
 points = PackedVector2Array(4, -10, 26, -4)
 width = 6.0
@@ -176,7 +176,7 @@ default_color = Color(0.96862745, 0.8392157, 0.70980394, 1)
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="Arm2" type="Line2D" parent="CharacterBody2D" unique_id=1472665299]
+[node name="Arm2" type="Line2D" parent="Player" unique_id=1472665299]
 texture_filter = 1
 points = PackedVector2Array(4, 10, 26, 4)
 width = 6.0
@@ -184,20 +184,20 @@ default_color = Color(0.97, 0.83905005, 0.7081, 1)
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="GunSprite" type="Sprite2D" parent="CharacterBody2D" unique_id=331868601]
+[node name="GunSprite" type="Sprite2D" parent="Player" unique_id=331868601]
 texture_filter = 1
 position = Vector2(2.1457672e-06, 0)
 rotation = 1.5707964
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_mfdv2")
 
-[node name="Head" type="Node2D" parent="CharacterBody2D" unique_id=848196784]
+[node name="Head" type="Node2D" parent="Player" unique_id=848196784]
 script = ExtResource("2_e2o6t")
 
-[node name="Muzzle" type="Marker2D" parent="CharacterBody2D" unique_id=1280840808]
+[node name="Muzzle" type="Marker2D" parent="Player" unique_id=1280840808]
 position = Vector2(50, 0)
 
-[node name="PointLight2D" type="PointLight2D" parent="CharacterBody2D" unique_id=1230433106]
+[node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=1230433106]
 visible = false
 color = Color(0.99215686, 0.87058824, 0.3882353, 1)
 shadow_enabled = true
@@ -317,15 +317,15 @@ offset_bottom = 47.0
 show_percentage = false
 
 [node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=1902826357]
-visible = false
 offset_left = 349.0
 offset_top = 292.0
 offset_right = 802.0
-offset_bottom = 355.0
+offset_bottom = 410.0
 color = Color(0.14509805, 0.14509805, 0.14509805, 1)
 
 [node name="GameOver" type="Label" parent="CanvasLayer" unique_id=693690331]
 process_mode = 3
+visible = false
 texture_filter = 1
 offset_left = 369.0
 offset_top = 312.0

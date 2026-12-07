@@ -3,20 +3,22 @@ extends Node2D
 # Notes/revision:
 
 
+@onready var spawn_points: Array[Node] = $SpawnPoints.get_children()
+@onready var timer_label: Label = $CanvasLayer/Timer
+@onready var game_over: Label = $CanvasLayer/GameOver
+@onready var textbox: ColorRect = $CanvasLayer/ColorRect2
+@onready var tutorial = $CanvasLayer/Tutorial
 @export var zombie_scene: PackedScene
 @export var amt_per_rounds: int = 8
 @export var max_zombies: int = 24
 @export var zombie_types: Array[ZombieData]
-@onready var spawn_points: Array[Node] = $SpawnPoints.get_children()
-@onready var timer_label: Label = $CanvasLayer/Timer
-@onready var game_over: Label = $CanvasLayer/GameOver
 var survived := 0.0
 var spawn_id := 0
 
 func _on_timer_timeout() -> void:
 	var my_id := spawn_id
 	for i in amt_per_rounds:
-		if get_tree().get_nodes_in_group("zombie").size() >= max_zombies:
+		if get_tree().get_nodes_in_group("zombie").size() >= max_zombies and tutorial.playing == false:
 			return
 		var zombie := zombie_scene.instantiate()
 		zombie.data = zombie_types.pick_random()
@@ -48,6 +50,7 @@ func restart_game() -> void:
 		bullet.queue_free()
 	survived = 0.0
 	game_over.visible = false
+	textbox.visible = false
 	$Player.reset()
 	$Timer.start()
 	get_tree().paused = false

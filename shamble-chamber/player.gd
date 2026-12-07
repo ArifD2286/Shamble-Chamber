@@ -13,6 +13,7 @@ extends CharacterBody2D
 @onready var health_bar: ProgressBar = $"../CanvasLayer/ProgressBar"
 @onready var game_over = $"../CanvasLayer/GameOver"
 @onready var text_background = $"../CanvasLayer/ColorRect2"
+@onready var tutorial = $"../CanvasLayer/Tutorial"
 @export var bullet_scene: PackedScene
 @export var speed: float = 275.0
 @export var slot_guns: Array[GunData] = [null, null, null]
@@ -43,17 +44,17 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
 	velocity = direction * speed
 	look_at(get_global_mouse_position())
-	if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo > 0:
+	if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo > 0 and tutorial.playing == false:
 		shoot()
-	if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo == 0:
+	if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo == 0 and tutorial.playing == false:
 		empty_shot_sfx.play()
-	if Input.is_action_just_pressed("reload"):
+	if Input.is_action_just_pressed("reload") and tutorial.playing == false:
 		reload()
-	if Input.is_action_just_pressed("slot_1"):
+	if Input.is_action_just_pressed("slot_1") and tutorial.playing == false:
 		equip(0)
-	if Input.is_action_just_pressed("slot_2"):
+	if Input.is_action_just_pressed("slot_2") and tutorial.playing == false:
 		equip(1)
-	if Input.is_action_just_pressed("slot_3"):
+	if Input.is_action_just_pressed("slot_3") and tutorial.playing == false:
 		equip(2)
 	if is_reloading:
 		live_ammo.text = gun.gun_name + " Reloading"

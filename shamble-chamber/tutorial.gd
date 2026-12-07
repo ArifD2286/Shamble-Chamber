@@ -4,24 +4,25 @@ extends Control
 # Im using the same code from an old project again, it does seem long but i'll try to improvise
 # from what i've learnt so far
 
-@onready var text = $Text
+@onready var dialogue = $Text
 @onready var back_b = $Back
 @onready var next_b = $Next
 @onready var textbox_t = $Textbox
-
+var playing = false
 var _state := "Dialogue 1"
 
 func _ready() -> void:
-	text.visible = false
+	dialogue.visible = false
 	back_b.visible = false
 	next_b.visible = false
 	textbox_t.visible = false
-	next_b.pressed.connect()
-	back_b.pressed.connect()
+	next_b.pressed.connect(_next_button_pressed)
+	back_b.pressed.connect(_back_button_pressed)
+	playing = false
 
 
 func _start_tutorial_pressed() -> void:
-	text.visible = true
+	dialogue.visible = true
 	back_b.visible = true
 	next_b.visible = true
 
@@ -51,6 +52,29 @@ func _back_button_pressed() -> void:
 
 
 func update_display() -> void:
-	text.visible = true
-	
-	
+	dialogue.visible = true
+	match _state:
+		"Dialogue 1":
+			dialogue.text = "Hello player"
+		"Dialogue 2":
+			dialogue.text = "Welcome to Shamble Chamber"
+		"Dialogue 3":
+			dialogue.text = "Yes its a funny name"
+		"Dialogue 4":
+			dialogue.text = 'I just used the online dictionary and searched for the synonyms of "Chaos" and "Enbclosed map"'
+		"Dialogue 5":
+			dialogue.text = "And I'm kinda bad at making decisions"
+		"Dialogue 6":
+			dialogue.text = "So that set aside, here's how to play this game"
+		"Dialogue 7":
+			dialogue.text = "The aim of the game is to survive as long as possible..."
+		"Dialogue 8":
+			dialogue.text = "...while different types of zombies chase you."
+		"Dialogue 9":
+			dialogue.text = "The controls "
+		"Dialogue 10":
+			dialogue.text = ""
+		"Dialogue 11":
+			dialogue.text = ""
+		"Dialogue 12":
+			dialogue.text = ""
