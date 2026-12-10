@@ -24,9 +24,12 @@
 [ext_resource type="Script" uid="uid://bqqxq0ti8g1g7" path="res://game_over.gd" id="17_hb5m1"]
 [ext_resource type="Script" uid="uid://wu7ff4osg2yn" path="res://tutorial.gd" id="19_7knny"]
 [ext_resource type="Script" uid="uid://2w7mbexl3fe2" path="res://back.gd" id="19_dhpj7"]
+[ext_resource type="Texture2D" uid="uid://nuu4r4dme20f" path="res://assets/Gun_left_fire.png" id="21_4v2jo"]
 [ext_resource type="Script" uid="uid://cqw31f47q2eni" path="res://next.gd" id="21_082n1"]
 [ext_resource type="Texture2D" uid="uid://bphjepnjadn0m" path="res://assets/Shelf_items2.png" id="21_qhcbd"]
 [ext_resource type="Texture2D" uid="uid://bl8svpl4v88kw" path="res://assets/Shelf_items.png" id="22_f1jbl"]
+[ext_resource type="Texture2D" uid="uid://bsvu0fxuyk7e7" path="res://assets/Gun_right_normal.png" id="22_iu0sx"]
+[ext_resource type="Texture2D" uid="uid://cvvil7xogvpn1" path="res://assets/Gun_right_fire.png" id="23_4v2jo"]
 [ext_resource type="Texture2D" uid="uid://cm2r70vfmoaay" path="res://assets/Shelf_items3.png" id="23_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://dhlwcgatjbuex" path="res://assets/Shelf_items4.png" id="25_i2p71"]
 [ext_resource type="Texture2D" uid="uid://btxtkawl4ari3" path="res://assets/Shelf_items5.png" id="26_xa8c5"]
@@ -58,6 +61,18 @@ gradient = SubResource("Gradient_xfvwf")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8367876, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r62pu"]
+texture = ExtResource("21_4v2jo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_klri6"]
+texture = ExtResource("21_4v2jo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iu0sx"]
+texture = ExtResource("22_iu0sx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4v2jo"]
+texture = ExtResource("23_4v2jo")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s33ni"]
 parsed_geometry_type = 1
@@ -317,6 +332,7 @@ offset_bottom = 47.0
 show_percentage = false
 
 [node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=1902826357]
+visible = false
 offset_left = 349.0
 offset_top = 292.0
 offset_right = 802.0
@@ -354,27 +370,42 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("19_7knny")
 
-[node name="Back" type="Button" parent="CanvasLayer/Tutorial" unique_id=212021555]
+[node name="Textbox" type="ColorRect" parent="CanvasLayer/Tutorial" unique_id=340071989]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-script = ExtResource("19_dhpj7")
-
-[node name="Next" type="Button" parent="CanvasLayer/Tutorial" unique_id=1397022706]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-script = ExtResource("21_082n1")
+offset_left = 351.0
+offset_top = 428.0
+offset_right = 803.0
+offset_bottom = 528.0
+color = Color(0.14509805, 0.14509805, 0.14509805, 1)
 
 [node name="Text" type="Label" parent="CanvasLayer/Tutorial" unique_id=1837067719]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 351.0
+offset_top = 428.0
+offset_right = 803.0
+offset_bottom = 504.0
 
-[node name="Textbox" type="TextureRect" parent="CanvasLayer/Tutorial" unique_id=1172464456]
+[node name="Back" type="Button" parent="CanvasLayer/Tutorial" unique_id=212021555]
+texture_filter = 1
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 353.0
+offset_top = 502.0
+offset_right = 399.0
+offset_bottom = 526.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_r62pu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_klri6")
+script = ExtResource("19_dhpj7")
+
+[node name="Next" type="Button" parent="CanvasLayer/Tutorial" unique_id=1397022706]
+texture_filter = 1
+layout_mode = 0
+offset_left = 753.0
+offset_top = 502.0
+offset_right = 801.0
+offset_bottom = 526.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_iu0sx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4v2jo")
+script = ExtResource("21_082n1")
 
 [node name="Shoot" type="AudioStreamPlayer" parent="." unique_id=93048737]
 stream = ExtResource("5_7jktm")
@@ -393,6 +424,7 @@ visible = false
 color = Color(0.16470589, 0.16470589, 0.14509805, 1)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=730798653]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_s33ni")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="NavigationRegion2D" unique_id=989831220]
