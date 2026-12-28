@@ -23,8 +23,8 @@ func _ready() -> void:
 
 func _start_tutorial_pressed() -> void:
 	dialogue.visible = true
-	back_b.visible = true
-	next_b.visible = true
+	back_b.fade_in()
+	next_b.fade_in()
 
 
 func _next_button_pressed() -> void:
@@ -55,13 +55,13 @@ func update_display() -> void:
 	dialogue.visible = true
 	match _state:
 		"Dialogue 1":
-			dialogue.text = "Hello player"
+			dialogue.text = "Infinite salutations player!"
 		"Dialogue 2":
 			dialogue.text = "Welcome to Shamble Chamber"
 		"Dialogue 3":
 			dialogue.text = "Yes its a funny name"
 		"Dialogue 4":
-			dialogue.text = 'I just used the online dictionary and searched for the synonyms of "Chaos" and "Enbclosed map"'
+			dialogue.text = "I just used the online dictionary and searched for synonyms and landed with that"
 		"Dialogue 5":
 			dialogue.text = "And I'm kinda bad at making decisions"
 		"Dialogue 6":
@@ -69,12 +69,12 @@ func update_display() -> void:
 		"Dialogue 7":
 			dialogue.text = "The aim of the game is to survive as long as possible..."
 		"Dialogue 8":
-			dialogue.text = "...while different types of zombies chase you."
+			dialogue.text = "...while different types of zombies charge towards you."
 		"Dialogue 9":
-			dialogue.text = "The controls "
+			dialogue.text = "The controls for movements are [ W A S D ]"
 		"Dialogue 10":
-			dialogue.text = ""
+			dialogue.text = "Switching between weapons would be [ 1 2 3 ], but unfortunately there are only two guns for now"
 		"Dialogue 11":
-			dialogue.text = ""
+			dialogue.text = "Reloading the weapons would be [ R ]"
 		"Dialogue 12":
 			dialogue.text = ""
