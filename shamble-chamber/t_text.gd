@@ -1,11 +1,40 @@
-extends Label
+extends CanvasItem
+
+# Notes:
 
 
-# Called when the node enters the scene tree for the first time.
+@export var fade_duration: float = 2.0
+var _fade_state: String = "Hidden"
+var _fade_t: float = 0.0
+
 func _ready() -> void:
-	pass # Replace with function body.
+	modulate.a = 0.0
+	visible = false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	match _fade_state:
+		"Fading in":
+			_fade_t += delta
+			_fade_t = clamp(_fade_t, 0.0, fade_duration)
+			modulate.a = (1.0 - cos(PI * _fade_t / fade_duration)) / 2.0
+			if _fade_t >= fade_duration:
+				_fade_state = "Shown"
+		"Fading out":
+			_fade_t += delta
+			_fade_t = clamp(_fade_t, 0.0, fade_duration)
+			modulate.a = 1.0 - (1.0 - cos(PI * _fade_t / fade_duration)) / 2.0
+			if _fade_t >= fade_duration:
+				_fade_state = "Hidden"
+				visible = false
+
+
+func fade_in() -> void:
+	visible = true
+	_fade_state = "Fading in"
+	_fade_t = 0.0
+
+
+func fade_out() -> void:
+	_fade_state = "Fading out"
+	_fade_t = 0.0

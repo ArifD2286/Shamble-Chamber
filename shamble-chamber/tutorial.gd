@@ -8,6 +8,8 @@ extends Control
 @onready var back_b = $Back
 @onready var next_b = $Next
 @onready var textbox_t = $Textbox
+@onready var game_poster = $TextureRect2
+@onready var start_button = $Button
 var playing = false
 var _state := "Dialogue 1"
 
@@ -18,11 +20,14 @@ func _ready() -> void:
 	textbox_t.visible = false
 	next_b.pressed.connect(_next_button_pressed)
 	back_b.pressed.connect(_back_button_pressed)
+	start_button.pressed.connect(_start_tutorial_pressed)
 	playing = false
 
 
 func _start_tutorial_pressed() -> void:
 	dialogue.visible = true
+	start_button.fade_out()
+	game_poster.fade_out()
 	back_b.fade_in()
 	next_b.fade_in()
 
