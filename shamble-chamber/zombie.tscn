@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ctay15khmsy1m" path="res://zombie.gd" id="1_roy8y"]
 [ext_resource type="Script" uid="uid://d3hnpeil3v03p" path="res://zombie_head.gd" id="1_uiaus"]
+[ext_resource type="Texture2D" uid="uid://ekpao1ajxcyf" path="res://assets/hands.png" id="3_jmu02"]
+[ext_resource type="Texture2D" uid="uid://dknoivtp5wqmg" path="res://assets/eyes.png" id="4_eseir"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s33ni"]
 radius = 15.0
@@ -12,21 +14,45 @@ script = ExtResource("1_roy8y")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2071181686]
 shape = SubResource("CircleShape2D_s33ni")
 
-[node name="Line2D" type="Line2D" parent="." unique_id=52830870]
-points = PackedVector2Array(4, -10, 26, -8)
-width = 6.0
-default_color = Color(0.3647059, 0.44313726, 0.32156864, 1)
-begin_cap_mode = 2
-end_cap_mode = 2
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=947152540]
 
-[node name="Line2D2" type="Line2D" parent="." unique_id=394423243]
-points = PackedVector2Array(4, 10, 26, 8)
-width = 6.0
-default_color = Color(0.3647059, 0.44313726, 0.32156864, 1)
-begin_cap_mode = 2
-end_cap_mode = 2
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2033448964]
+texture_filter = 1
+offset_left = 45.00002
+offset_top = -7.0000024
+offset_right = 695.0
+offset_bottom = 893.0
+rotation = 1.4835298
+scale = Vector2(0.04, 0.05)
+texture = ExtResource("3_jmu02")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=100675573]
+texture_filter = 1
+offset_left = 45.000004
+offset_top = 6.9999967
+offset_right = 695.0
+offset_bottom = 907.0
+rotation = 1.6580628
+scale = Vector2(-0.04, 0.05)
+texture = ExtResource("3_jmu02")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1791826609]
 script = ExtResource("1_uiaus")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=947152540]
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=740740618]
+texture_filter = 1
+offset_top = -2.0
+offset_right = 928.0
+offset_bottom = 587.0
+rotation = -1.5707964
+scale = Vector2(0.01, 0.02)
+texture = ExtResource("4_eseir")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=2018226548]
+texture_filter = 1
+offset_top = 2.0
+offset_right = 928.0
+offset_bottom = 591.0
+rotation = -1.5707964
+scale = Vector2(-0.01, 0.02)
+texture = ExtResource("4_eseir")

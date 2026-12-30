@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://wu7ff4osg2yn" path="res://tutorial.gd" id="19_7knny"]
 [ext_resource type="Script" uid="uid://2w7mbexl3fe2" path="res://back.gd" id="19_dhpj7"]
 [ext_resource type="Texture2D" uid="uid://c2vac0pbx8qgu" path="res://assets/Gun_left_normal.png" id="20_4v2jo"]
+[ext_resource type="Script" uid="uid://yqv0peqcex6u" path="res://textbox.gd" id="20_eu6ph"]
 [ext_resource type="Script" uid="uid://caypj54qbcf4a" path="res://t_text.gd" id="20_l1i01"]
 [ext_resource type="Texture2D" uid="uid://nuu4r4dme20f" path="res://assets/Gun_left_fire.png" id="21_4v2jo"]
 [ext_resource type="Script" uid="uid://cqw31f47q2eni" path="res://next.gd" id="21_082n1"]
@@ -38,7 +39,7 @@
 [ext_resource type="Texture2D" uid="uid://cmxwqydarbold" path="res://assets/Freezer_items1.png" id="27_5b14r"]
 [ext_resource type="Script" uid="uid://c6b6860qvxser" path="res://game_poster.gd" id="27_klri6"]
 [ext_resource type="Texture2D" uid="uid://b404qt37dhfyv" path="res://assets/Freezer_items2.png" id="28_bnpwn"]
-[ext_resource type="Script" uid="uid://vdiqhjh2sr4n" path="res://button.gd" id="28_eu6ph"]
+[ext_resource type="Script" uid="uid://vdiqhjh2sr4n" path="res://start.gd" id="28_eu6ph"]
 [ext_resource type="Texture2D" uid="uid://dq7wadgxvg0m6" path="res://assets/Freezer_items3.png" id="30_xfvwf"]
 [ext_resource type="Texture2D" uid="uid://bg4ndmgocd3rj" path="res://assets/Freezer.png" id="31_dhpj7"]
 
@@ -383,6 +384,7 @@ offset_top = 428.0
 offset_right = 803.0
 offset_bottom = 528.0
 color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+script = ExtResource("20_eu6ph")
 
 [node name="Text" type="Label" parent="CanvasLayer/Tutorial" unique_id=1837067719]
 layout_mode = 0
@@ -415,6 +417,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_4v2jo")
 script = ExtResource("21_082n1")
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Tutorial" unique_id=786171207]
+visible = false
 texture_filter = 1
 layout_mode = 0
 offset_left = -10.0
@@ -424,7 +427,7 @@ offset_bottom = 658.0
 texture = SubResource("PlaceholderTexture2D_lapnu")
 script = ExtResource("27_klri6")
 
-[node name="Button" type="Button" parent="CanvasLayer/Tutorial" unique_id=135355360]
+[node name="Start" type="Button" parent="CanvasLayer/Tutorial" unique_id=135355360]
 texture_filter = 1
 layout_mode = 1
 offset_left = 476.0
@@ -453,7 +456,6 @@ visible = false
 color = Color(0.16470589, 0.16470589, 0.14509805, 1)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=730798653]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_s33ni")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="NavigationRegion2D" unique_id=989831220]

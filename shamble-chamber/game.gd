@@ -15,6 +15,9 @@ extends Node2D
 var survived := 0.0
 var spawn_id := 0
 
+func _ready() -> void:
+	tutorial._start_tutorial()
+
 func _on_timer_timeout() -> void:
 	var my_id := spawn_id
 	for i in amt_per_rounds:

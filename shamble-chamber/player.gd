@@ -41,28 +41,29 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_vector("left", "right", "up", "down")
-	velocity = direction * speed
-	look_at(get_global_mouse_position())
-	if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo > 0 and tutorial.playing == false:
-		shoot()
-	if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo == 0 and tutorial.playing == false:
-		empty_shot_sfx.play()
-	if Input.is_action_just_pressed("reload") and tutorial.playing == false:
-		reload()
-	if Input.is_action_just_pressed("slot_1") and tutorial.playing == false:
-		equip(0)
-	if Input.is_action_just_pressed("slot_2") and tutorial.playing == false:
-		equip(1)
-	if Input.is_action_just_pressed("slot_3") and tutorial.playing == false:
-		equip(2)
-	if is_reloading:
-		live_ammo.text = gun.gun_name + " Reloading"
-	else:
+	if tutorial.playing == false:
+		var direction := Input.get_vector("left", "right", "up", "down")
+		velocity = direction * speed
+		look_at(get_global_mouse_position())
+		if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo > 0:
+			shoot()
+		if Input.is_action_pressed("shoot") and shoot_perm and not is_reloading and ammo == 0:
+			empty_shot_sfx.play()
+		if Input.is_action_just_pressed("reload"):
+			reload()
+		if Input.is_action_just_pressed("slot_1"):
+			equip(0)
+		if Input.is_action_just_pressed("slot_2"):
+			equip(1)
+		if Input.is_action_just_pressed("slot_3"):
+			equip(2)
+		if is_reloading:
+			live_ammo.text = gun.gun_name + " Reloading"
+		else:
 	# [ %d ] is a placeholder for a whole number and [ %s ] is for text. They get filled in order from
 	# the list on the right
-		live_ammo.text = "%s %d / %d" % [gun.gun_name, ammo, gun.mag_size]
-	move_and_slide()
+			live_ammo.text = "%s %d / %d" % [gun.gun_name, ammo, gun.mag_size]
+		move_and_slide()
 
 
 func shoot() -> void:

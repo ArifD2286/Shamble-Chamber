@@ -4,7 +4,7 @@ extends CanvasItem
 
 
 @export var fade_duration: float = 2.0
-var _fade_state: String = "Hidden"
+var _fade_state: String = "Shown"
 var _fade_t: float = 0.0
 
 func _ready() -> void:
