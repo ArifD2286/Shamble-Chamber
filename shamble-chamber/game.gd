@@ -16,7 +16,9 @@ var survived := 0.0
 var spawn_id := 0
 
 func _ready() -> void:
+	tutorial.visible = true
 	tutorial._start_tutorial()
+	print("Tutorial visible and started")
 
 func _on_timer_timeout() -> void:
 	var my_id := spawn_id

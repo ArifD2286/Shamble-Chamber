@@ -22,6 +22,7 @@ func _ready() -> void:
 	back_b.pressed.connect(_back_button_pressed)
 	start_button.visible = true
 	game_poster.visible = true
+	print("Start button and poster is visible 1")
 	start_button.pressed.connect(_start_pressed)
 	playing = false
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 func _start_pressed() -> void:
 	start_button.fade_out()
 	game_poster.fade_out()
+	print("Start button and poster gone 1")
 
 
 func _start_tutorial() -> void:
@@ -36,7 +38,7 @@ func _start_tutorial() -> void:
 	back_b.fade_in()
 	next_b.fade_in()
 	playing = true
-	textbox_t
+	textbox_t.visible = true
 
 
 func _next_button_pressed() -> void:
